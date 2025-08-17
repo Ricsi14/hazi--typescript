@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const Book_1 = require("./Book");
+const Library_1 = require("./Library");
+const User_1 = require("./User");
+const library = new Library_1.Library();
+library.addBook(new Book_1.Book("1", "egri csilagok", "gardonyi geza", 2500));
+library.addBook(new Book_1.Book("2", "palutcai fiuk", "molnar ferenf", 2000));
+console.log("konyvek listazasa  konyvtarban ");
+console.log(library.listAllBooks());
+const user = new User_1.User("u1", "Ricsi", "ricsi@gmail.com");
+const borrowed = user.borrowBook(library, "1");
+console.log("kolcsonzott konyv:", borrowed);
+console.log(("kolcsonzes utan konyvek a konyvtarban: "));
+console.log(library.listAllBooks());
